@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#444444" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="دفتر التسجيل" />
+    <meta name="description" content="تطبيق محلي بسيط للتسجيل اليومي وحفظ العمليات والدخل." />
+    <link rel="manifest" href="manifest.json" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='24' fill='%23444444'/%3E%3Ctext x='50%25' y='58%25' font-size='44' text-anchor='middle' fill='white' font-family='Arial'%3E%D8%AA%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23444444'/%3E%3Ctext x='50%25' y='58%25' font-size='84' text-anchor='middle' fill='white' font-family='Arial'%3E%D8%AA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>دفتر التسجيل</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <section id="homeScreen" class="screen active" aria-label="الصفحة الرئيسية">
+        <header class="topbar">
+          <h1>دفتر التسجيل</h1>
+          <div class="toolbar">
+            <button id="historyBtn" class="icon-button" type="button" aria-label="السجلات" title="السجلات">≡</button>
+            <button id="editDayBtn" class="icon-button" type="button" aria-label="تعديل اليوم" title="تعديل اليوم">✎</button>
+            <button id="closeDayBtn" class="icon-button" type="button" aria-label="إغلاق اليوم" title="إغلاق اليوم">×</button>
+          </div>
+        </header>
+
+        <main class="home-main">
+          <section class="register-sheet" aria-label="ملخص اليوم">
+            <p id="currentDayDate" class="sheet-date"></p>
+
+            <div class="sheet-lines">
+              <div class="sheet-line">
+                <span class="sheet-label">عدد الزبائن</span>
+                <strong id="customersValue" class="sheet-value">0</strong>
+              </div>
+              <div class="sheet-line">
+                <span class="sheet-label">USD</span>
+                <strong id="usdValue" class="sheet-value">$0</strong>
+              </div>
+              <div class="sheet-line">
+                <span class="sheet-label">LBP</span>
+                <strong id="lbpValue" class="sheet-value">0 ل.ل</strong>
+              </div>
+            </div>
+          </section>
+
+          <section id="openDayActions" class="center-actions">
+            <button id="addCustomerBtn" class="main-action" type="button">إضافة زبون</button>
+          </section>
+
+          <section id="closedDayActions" class="center-actions hidden">
+            <button id="openNewDayBtn" class="main-action" type="button">فتح يوم جديد</button>
+            <button id="previousDayBtn" class="secondary-action" type="button">العودة لليوم السابق</button>
+          </section>
+        </main>
+      </section>
+
+      <section id="recordsScreen" class="screen hidden" aria-label="السجلات">
+        <header class="topbar records-topbar">
+          <button id="backHomeBtn" class="icon-button" type="button" aria-label="رجوع" title="رجوع">←</button>
+          <h2>السجلات</h2>
+        </header>
+
+        <div class="records-layout">
+          <section class="records-block">
+            <h3>الأيام</h3>
+            <div id="daysList" class="records-list"></div>
+          </section>
+
+          <section class="records-block">
+            <h3>الشهور</h3>
+            <div id="monthsList" class="records-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <h3 id="modalTitle"></h3>
+          <button id="modalClose" class="icon-button" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <p id="modalDescription" class="modal-description"></p>
+        <p id="modalError" class="modal-error hidden"></p>
+        <div id="modalBody" class="modal-body"></div>
+        <form id="modalForm" class="modal-form"></form>
+        <div class="modal-actions">
+          <button id="modalCancel" class="secondary-button" type="button">إلغاء</button>
+          <button id="modalSubmit" class="primary-button" type="button">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
